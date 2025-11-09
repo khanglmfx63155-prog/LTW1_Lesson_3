@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Slideshow hình ảnh</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background: #f4f8ff;
+      }
+      h1 {
+        color: #333;
+      }
+      summary {
+        font-weight: bold;
+        margin-top: 20px;
+      }
+      ul {
+        margin-bottom: 30px;
+      }
+      .slideshow-container {
+        position: relative;
+        max-width: 700px;
+        margin: auto;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+      .slide {
+        display: grid;
+        grid-template-columns: 1;
+        grid-template-rows: 2;
+      }
+      img {
+        width: 100%;
+        height: auto;
+      }
+      .caption {
+        background-color: rgba(94, 91, 91, 0.4);
+        color: #fff;
+        padding: 15px;
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+      }
+      .nav-btn {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        padding: 12px;
+        font-size: 20px;
+        color: white;
+        background-color: rgba(94, 91, 91, 0.4);
+        transform: translateY(-50%);
+        border: none;
+      }
+      .prev {
+        left: 0;
+      }
+      .next {
+        right: 0;
+      }
+
+      .slide img {
+        width: 100%;
+        /* height: 300px; */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slideshow-container">
+      <div class="slide">
+        <img
+          src="https://images.pexels.com/photos/33117754/pexels-photo-33117754.jpeg"
+          alt="Khung cảnh toà nhà ở Tây Ban Nha"
+        />
+        <div class="caption">
+          <h3>Khung cảnh toà nhà ở Tây Ban Nha</h3>
+          <p>
+            Đây là một hình ảnh về một toà nhà nhiều tầng, với mỗi toà có lan
+            can sắt màu xanh. Ta có thể <br /> tận hưởng được sự thơm ngát của hoa
+            trong lúc nhìn xuống thành phố đông đúc.
+          </p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <img
+          src="https://images.pexels.com/photos/30508296/pexels-photo-30508296.jpeg"
+          alt="Ngày Mùa đông đẹp Như Tranh Vẽ ở Thị Trấn Lịch Sử Của áo"
+        />
+        <div class="caption">
+          <h3>Ngày Mùa đông đẹp Như Tranh Vẽ ở Thị Trấn Lịch Sử Của áo</h3>
+          <p>
+            Đây là hình ảnh một góc phố châu Âu với nhà thờ, nhà mái ngói và
+            đường phố uốn cong. Trời nắng đẹp có tuyết, với nhóm người đứng
+            trước một cửa hàng
+          </p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <img
+          src="https://images.pexels.com/photos/33368131/pexels-photo-33368131.jpeg"
+          alt="Cảnh đẹp Ngoạn Mục Của Núi Phú Sĩ Với Những Bông Hoa Nở Rộ"
+        />
+        <div class="caption">
+          <h3>Cảnh đẹp Ngoạn Mục Của Núi Phú Sĩ Với Những Bông Hoa Nở Rộ</h3>
+          <p>
+            Góc chụp của núi Phú Sĩ - ngọn núi nổi tiếng Nhật Bản. Phía trước là
+            một cánh đồng hoa <br />
+            mang đến sắc màu tươi mát và dịu nhẹ.
+          </p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <img
+          src="https://images.pexels.com/photos/32593278/pexels-photo-32593278.jpeg"
+          alt="Tháp Nhà Thờ Lịch Sử ở Zittau, Đức"
+        />
+        <div class="caption">
+          <h3>Tháp Nhà Thờ Lịch Sử ở Zittau, Đức</h3>
+          <p>
+            Bức ảnh chụp một con phố cổ châu Âu yên bình với các tòa nhà cổ kính hai bên.<br /> Nổi bật ở trung tâm là tháp nhà thờ cao với mái nhọn màu xanh đặc trưng.
+          </p>
+        </div>
+      </div>
+
+      <button class="nav-btn prev" onclick="plusSlides(-1)">❮</button>
+      <button class="nav-btn next" onclick="plusSlides(1)">❯</button>
+    </div>
+
+    <script>
+      let slideIndex = 0;
+      const slides = document.getElementsByClassName("slide");
+
+      function showSlide(index) {
+        for (let i = 0; i < slides.length; i++) {
+          slides[i].style.display = "none";
+        }
+        slides[index].style.display = "block";
+      }
+
+      function plusSlides(n) {
+        slideIndex += n;
+        if (slideIndex >= slides.length) slideIndex = 0;
+        if (slideIndex < 0) slideIndex = slides.length - 1;
+        showSlide(slideIndex);
+      }
+
+      // Hiển thị slide đầu tiên
+      showSlide(slideIndex);
+    </script>
+  </body>
+</html>
